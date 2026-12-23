@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111c">
+  <title>API Sentinel · Monitoring</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="API Sentinel overview">
+        <span class="brand-icon" aria-hidden="true">⌁</span>
+        <span>API<span class="brand-accent">Sentinel</span><small>ENDPOINT MONITORING</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-item selected" data-page="overview"><span aria-hidden="true">▦</span> Overview</button>
+        <button class="nav-item" data-page="monitors"><span aria-hidden="true">◎</span> Monitors <span class="nav-count" id="navMonitorCount">–</span></button>
+        <button class="nav-item" data-page="incidents"><span aria-hidden="true">⚑</span> Incidents <span class="nav-count" id="navIncidentCount">–</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="connection"><span class="indicator" id="socketDot"></span><strong id="socketLabel">Connecting</strong></div>
+        <p id="connectionDetail">Connecting to the Spring Boot server.</p>
+        <div class="side-divider"></div>
+        <span class="tech-label">JAVA / SPRING BOOT</span>
+        <span class="tech-label muted">Local monitoring workspace</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><span class="breadcrumb">Workspace / <span id="breadcrumb">Overview</span></span></div>
+        <div class="top-actions">
+          <div class="account-chip"><span class="account-avatar" id="accountAvatar">?</span><span id="accountName" class="account-name">Account</span></div>
+          <button class="button secondary" id="runButton"><span aria-hidden="true">↻</span> Run checks</button>
+          <button class="button primary" id="addButton"><span aria-hidden="true">+</span> Add monitor</button>
+          <button class="button secondary logout-button" id="logoutButton">Sign out</button>
+        </div>
+      </header>
+      <div class="content">
+        <div class="error-banner" id="errorBanner" hidden role="alert"></div>
+        <div class="heading">
+          <div><p class="eyebrow"><span class="tiny-dot"></span> MONITORING WORKSPACE</p><h1 id="pageTitle">Service overview</h1><p id="pageDescription">Monitor endpoint availability, latency and incidents in real time.</p></div>
+          <div class="updated"><span id="cycleStatus">Waiting for server</span><small id="lastUpdated">Not refreshed yet</small></div>
+        </div>
+        <div id="modeBanner" class="mode-banner" hidden><span class="tag demo-tag">SIMULATED</span><span id="modeText"></span></div>
+        <section id="overviewPage" class="page">
+          <div class="metrics">
+            <article class="metric"><div class="metric-label"><span>Monitors</span><span class="metric-icon">◎</span></div><div class="metric-value" id="metricTotal">–</div><p id="monitorBreakdown">Awaiting data</p></article>
+            <article class="metric"><div class="metric-label"><span>Observed uptime</span><span class="metric-icon mint">↗</span></div><div class="metric-value" id="metricUptime">–</div><p>Successful checks / all checks</p></article>
+            <article class="metric"><div class="metric-label"><span>Average latency</span><span class="metric-icon violet">⌁</span></div><div class="metric-value" id="metricLatency">–</div><p>Successful responses only</p></article>
+            <article class="metric"><div class="metric-label"><span>Open incidents</span><span class="metric-icon amber">⚑</span></div><div class="metric-value" id="metricIncidents">–</div><p id="incidentBreakdown">Awaiting data</p></article>
+          </div>
+          <div class="analytics">
+            <article class="panel trend-panel">
+              <div class="panel-heading"><div><h2>Response latency</h2><p>Last 40 completed checks · milliseconds</p></div><select id="chartMonitor" aria-label="Select monitor for latency chart"><option value="">No monitors</option></select></div>
+              <div class="chart-details"><strong id="chartCurrent">–</strong><span id="chartLabel" class="muted">Choose an endpoint</span></div>
+              <div class="chart-wrap"><canvas id="latencyChart" role="img" aria-label="Response latency chart"></canvas><p id="chartEmpty" class="chart-empty">Waiting for the first check.</p></div>
+              <div class="chart-legend"><span><i class="legend-line"></i> Successful response</span><span><i class="legend-line threshold"></i> Slow threshold</span><span><i class="legend-down"></i> Failed check</span></div>
+            </article>
+            <article class="panel health-panel">
+              <div class="panel-heading"><div><h2>Monitor health</h2><p>Current endpoint status</p></div></div>
+              <div class="donut" id="healthDonut"><div class="donut-inner"><strong id="healthTotal">–</strong><small>monitors</small></div></div>
+              <div id="healthLegend" class="health-legend"></div>
+            </article>
+          </div>
+        </section>
+        <section id="monitorPage" class="page">
+          <article class="panel">
+            <div class="panel-heading table-heading"><div><h2>Endpoint monitors</h2><p id="monitorCountText">Current status and historical uptime</p></div><div class="filter-group"><input type="search" id="monitorSearch" placeholder="Search monitors" aria-label="Search monitors"><select id="statusFilter" aria-label="Filter monitor status"><option value="ALL">All statuses</option><option value="UP">Operational</option><option value="SLOW">Slow</option><option value="DOWN">Down</option><option value="PENDING">Pending</option><option value="PAUSED">Paused</option></select></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Endpoint</th><th>Status</th><th>Latency</th><th>Uptime</th><th>HTTP / tries</th><th>Last check</th><th>Action</th></tr></thead><tbody id="monitorRows"><tr><td colspan="7" class="empty-cell">Loading monitor data…</td></tr></tbody></table></div>
+          </article>
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Recent checks</h2><p>Last 15 completed results across all monitors</p></div></div>
+            <div class="table-scroll"><table><thead><tr><th>Time</th><th>Monitor</th><th>Result</th><th>Response</th><th>Attempts</th><th>Details</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+          </article>
+        </section>
+        <section id="incidentsPage" class="page">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Incident history</h2><p>One incident per continuous outage · latest 100 records</p></div><label class="filter-check"><input type="checkbox" id="openOnly"> Open only</label></div>
+            <div class="table-scroll"><table><thead><tr><th>Monitor</th><th>State</th><th>Started</th><th>Ended</th><th>Observed duration</th><th>Reason / resolution</th></tr></thead><tbody id="incidentRows"></tbody></table></div>
+          </article>
+        </section>
+        <footer><span>API Sentinel</span><span id="intervalText">Automatic checks · live updates</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="addDialog">
+    <form id="addForm">
+      <div class="dialog-heading"><div><h2>Add a monitor</h2><p>Choose a simulated or approved live endpoint.</p></div><button type="button" id="closeDialog" class="icon-button" aria-label="Close">×</button></div>
+      <label for="monitorName">Monitor name</label>
+      <input id="monitorName" name="name" placeholder="e.g. Catalog API" maxlength="80" required>
+      <label for="targetSelect">Target endpoint</label>
+      <select id="targetSelect" name="target" required><option value="">Loading targets…</option></select>
+      <p class="field-help">Simulated targets never send network requests. Live targets are restricted to an approved HTTPS allowlist.</p>
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancelDialog">Cancel</button><button type="submit" class="button primary" id="saveMonitor">Add monitor</button></div>
+    </form>
+  </dialog>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

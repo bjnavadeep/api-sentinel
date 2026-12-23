@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"type":"java","name":"API Sentinel (demo / H2)","request":"launch","mainClass":"com.apisentinel.ApiSentinelApplication","args":"--spring.profiles.active=demo"},
+    {"type":"java","name":"API Sentinel (MySQL)","request":"launch","mainClass":"com.apisentinel.ApiSentinelApplication"}
+  ]
+}

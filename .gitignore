@@ -1,0 +1,18 @@
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+# Build output, IDE state and local data
+target/
+dist/
+*.log
+*.iml
+.idea/
+*.sql.bak
+*.dump
+*.zip
+.DS_Store

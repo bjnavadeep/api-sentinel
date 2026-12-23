@@ -1,0 +1,31 @@
+# Explicitly request a free web service only. Inspect the dashboard's final
+# cost/plan summary before deploying; do not approve any paid resources.
+services:
+  - type: web
+    name: api-sentinel
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login.html
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xms64m -Xmx192m -XX:MaxMetaspaceSize=144m -XX:ReservedCodeCacheSize=40m -XX:ActiveProcessorCount=2"
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "4"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "1"
+      - key: SENTINEL_REGISTRATION_ENABLED
+        value: "true"
+      - key: SENTINEL_REGISTRATION_CODE
+        sync: false
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Empty allowlist = synthetic demo monitors only; no unsolicited probes.
+      - key: SENTINEL_APPROVED_URLS
+        value: ""

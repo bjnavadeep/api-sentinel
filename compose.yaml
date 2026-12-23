@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: api_sentinel
+      MYSQL_USER: sentinel
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set a separate MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks: [database]
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      DB_URL: jdbc:mysql://mysql:3306/api_sentinel?serverTimezone=UTC
+      DB_USER: sentinel
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      SENTINEL_REGISTRATION_ENABLED: ${SENTINEL_REGISTRATION_ENABLED:-true}
+      SENTINEL_REGISTRATION_CODE: ${SENTINEL_REGISTRATION_CODE:-}
+      SENTINEL_APPROVED_URLS: ${SENTINEL_APPROVED_URLS:-https://example.com/}
+    ports:
+      - "127.0.0.1:8080:8080"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [database, outbound]
+networks:
+  database:
+    internal: true
+  outbound:
+volumes:
+  mysql_data:

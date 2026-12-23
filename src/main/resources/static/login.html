@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#0b111c">
+ <title>Sign in · API Sentinel</title>
+ <link rel="stylesheet" href="/styles.css">
+ <link rel="stylesheet" href="/auth.css">
+ <script defer src="/auth.js"></script>
+</head>
+<body class="auth-body">
+ <main class="auth-layout">
+  <section class="auth-intro">
+   <a class="brand" href="/login.html"><span class="brand-icon">⌁</span><span>API<span class="brand-accent">Sentinel</span><small>ENDPOINT MONITORING</small></span></a>
+   <div class="intro-copy">
+    <p class="eyebrow"><span class="tiny-dot"></span> REAL-TIME API MONITORING</p>
+    <h1>Know the health of your APIs.</h1>
+    <p>Keep watch over endpoint availability, response times and service incidents in your personal monitoring workspace.</p>
+   </div>
+   <div class="auth-visual" aria-label="Example monitored API statuses">
+    <div class="visual-heading"><span>Endpoint health</span><span class="example-label">EXAMPLE</span></div>
+    <div class="visual-row"><span class="service-icon">⌁</span><div><strong>Authentication API</strong><small>132 ms</small></div><span class="status up"><i class="status-dot"></i>Operational</span></div>
+    <div class="visual-row"><span class="service-icon">⌕</span><div><strong>Search API</strong><small>1,580 ms</small></div><span class="status slow"><i class="status-dot"></i>Slow</span></div>
+    <div class="visual-row"><span class="service-icon">◎</span><div><strong>Payment API</strong><small>HTTP 503</small></div><span class="status down"><i class="status-dot"></i>Down</span></div>
+   </div>
+   <footer class="auth-footer">Spring Boot · MySQL · WebSocket</footer>
+  </section>
+  <section class="auth-panel">
+   <div class="auth-card">
+    <div class="auth-tabs" aria-label="Account action">
+     <button id="loginTab" type="button" class="auth-tab current" aria-pressed="true">Sign in</button>
+     <button id="registerTab" type="button" class="auth-tab" aria-pressed="false">Create account</button>
+    </div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSubtitle">Sign in to access your private monitoring workspace.</p>
+    <form id="authForm">
+     <div id="nameField" hidden><label for="name">Full name</label><input id="name" maxlength="80" autocomplete="name" placeholder="Your name"></div>
+     <label for="email">Email address</label>
+     <input id="email" type="email" maxlength="190" autocomplete="username" placeholder="you@example.com" required>
+     <label for="password">Password</label>
+     <div class="password-field"><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"><button type="button" id="showPassword" aria-label="Show password">Show</button></div>
+     <small id="passwordHint" hidden>Use at least 10 characters (maximum 72 UTF-8 bytes).</small>
+     <div id="confirmationField" hidden><label for="confirmation">Confirm password</label><input id="confirmation" type="password" autocomplete="new-password" placeholder="Re-enter your password"></div>
+     <div id="inviteField" hidden><label for="invitationCode">Invitation code</label><input id="invitationCode" type="password" maxlength="256" autocomplete="off" placeholder="Ask the workspace owner"></div>
+     <p id="authError" class="auth-error" role="alert" hidden></p>
+     <p id="authSuccess" class="auth-success" role="status" hidden></p>
+     <button id="submitAuth" class="button primary auth-submit" type="submit">Sign in</button>
+    </form>
+    <div class="auth-switch"><span id="switchText">New to API Sentinel?</span> <button id="switchMode" type="button">Create an account</button></div>
+   </div>
+  </section>
+ </main>
+</body>
+</html>
