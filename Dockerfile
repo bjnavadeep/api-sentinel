@@ -5,7 +5,7 @@ COPY src src
 COPY maven-settings.xml /tmp/maven-settings.xml
 RUN mvn -s /tmp/maven-settings.xml --batch-mode --no-transfer-progress -U -C clean package
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 RUN groupadd --system --gid 10001 sentinel && useradd --system --uid 10001 --gid 10001 sentinel
 COPY --from=build --chown=10001:10001 /project/target/api-sentinel-3.0.0.jar /app/app.jar
