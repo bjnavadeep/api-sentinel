@@ -2,7 +2,8 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /project
 COPY pom.xml .
 COPY src src
-RUN mvn --batch-mode --no-transfer-progress clean package
+COPY maven-settings.xml /tmp/maven-settings.xml
+RUN mvn -s /tmp/maven-settings.xml --batch-mode --no-transfer-progress -U -C clean package
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
