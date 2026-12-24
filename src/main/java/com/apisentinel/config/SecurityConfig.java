@@ -34,6 +34,7 @@ public class SecurityConfig {
     @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth->auth
                 .requestMatchers("/login.html","/auth.css","/auth.js","/styles.css","/error").permitAll()
+                .requestMatchers(HttpMethod.GET, "/google95978c4f03a1de45.html").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/auth/csrf","/api/auth/config").permitAll()
                 .requestMatchers(HttpMethod.POST,"/api/auth/register","/login").permitAll()
                 .anyRequest().authenticated())
